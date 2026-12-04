@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <addons>
-  <addon id="plugin.video.cinehub" name="CineHub" version="1.0.28" provider-name="CineHub">
+  <addon id="plugin.video.cinehub" name="CineHub" version="1.0.31" provider-name="CineHub">
     <requires>
       <import addon="xbmc.python" version="3.0.0" />
     </requires>
