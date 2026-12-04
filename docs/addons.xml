@@ -1,2 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addons />
+<addons>
+  <addon id="repository.bskodi" name="BsKodi Repository" version="1.0.0" provider-name="Bsweb">
+    <extension point="xbmc.addon.repository" name="BsKodi Repository">
+      <dir>
+        <info compressed="false">https://brunosoares9.github.io/bskodi/addons.xml</info>
+        <checksum>https://brunosoares9.github.io/bskodi/addons.xml.md5</checksum>
+        <datadir zip="true">https://brunosoares9.github.io/bskodi/</datadir>
+      </dir>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+      <summary lang="pt_BR">Repositório BsKodi</summary>
+      <description lang="pt_BR">Repositório de addons do Bsweb.</description>
+      <platform>all</platform>
+      <assets>
+        <icon>icon.png</icon>
+      </assets>
+    </extension>
+  </addon>
+</addons>
