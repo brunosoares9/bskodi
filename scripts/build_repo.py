@@ -85,6 +85,30 @@ def prune_and_assets(addon_dir: Path, items):
                     shutil.copyfileobj(src, dst)
 
 
+def write_index(directory: Path, title: str):
+    """Listagem estilo Apache (uma entrada por linha) que o Kodi consegue navegar."""
+    lines = []
+    if directory != OUT:
+        lines.append('<a href="../">../</a>')
+    for child in sorted(directory.iterdir(), key=lambda c: (c.is_file(), c.name)):
+        if child.name in ("index.html", ".nojekyll"):
+            continue
+        name = child.name + ("/" if child.is_dir() else "")
+        lines.append(f'<a href="{html.escape(name)}">{html.escape(name)}</a>')
+    body = "\n".join(lines)
+    (directory / "index.html").write_text(
+        f"<html><head><title>Index of {title}</title></head><body>"
+        f"<h1>Index of {title}</h1><pre>\n{body}\n</pre></body></html>",
+        encoding="utf-8")
+
+
+def write_indexes():
+    write_index(OUT, "/")
+    for d in OUT.iterdir():
+        if d.is_dir():
+            write_index(d, f"/{d.name}/")
+
+
 def build():
     root = ET.Element("addons")
     rows = []
@@ -104,14 +128,7 @@ def build():
     (OUT / "addons.xml").write_bytes(data)
     (OUT / "addons.xml.md5").write_text(hashlib.md5(data).hexdigest())
 
-    links = "\n".join(
-        f'<li><a href="{html.escape(p)}">{html.escape(a)} {html.escape(v)}</a></li>'
-        for a, v, p in rows)
-    (OUT / "index.html").write_text(
-        "<!DOCTYPE html><meta charset='utf-8'><title>Repositório Kodi</title>"
-        "<h1>Repositório Kodi</h1><p><a href='addons.xml'>addons.xml</a> | "
-        f"<a href='addons.xml.md5'>addons.xml.md5</a></p><ul>{links}</ul>",
-        encoding="utf-8")
+    write_indexes()
     print(f"addons.xml gerado com {len(rows)} addon(s)")
 
 
